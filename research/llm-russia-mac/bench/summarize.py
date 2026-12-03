@@ -6,7 +6,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 CASES = json.loads((HERE / "cases.json").read_text())
-RATES = {"deepseek-v4.1-flash-1017": (243.20, 486.40, 58.70),
+RATES = {"qwen3.8-27b": (31.01, 206.50, 3.10), "deepseek-v4.1-flash-1017": (243.20, 486.40, 58.70),
          "glm-5.3-flash": (74.64, 248.55, 7.46)}
 
 def tariff(row):
