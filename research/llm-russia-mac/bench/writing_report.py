@@ -1,8 +1,8 @@
 import json
 from pathlib import Path
-from statistics import median
 import summarize
 base=Path(__file__).parent
+task_names = {'brief': 'Аналитика', 'offer': 'Продажи', 'memo': 'Право', 'reply': 'Сервис'}
 verdicts=json.loads((base/'writing-grades.json').read_text())
 print("# Письменные ответы\n")
 print("Один ответ на задачу. В колонке критериев 1 означает выполнение, 0 — пропуск. Порядок соответствует [рубрике](writing.json). Время указано для полного вызова, расход рассчитан по токенам.\n")
@@ -16,4 +16,4 @@ for p in sorted((base/'results').glob('*.jsonl')):
         if grades is None:continue
         mask,reason=grades
         fee=summarize.tariff(r)
-        print(f"| {r['model']} | {r['case']} | {mask} | {r['seconds']:.2f} | {fee:.5f} | {reason} |" if fee is not None else f"| {r['model']} | {r['case']} | {mask} | {r['seconds']:.2f} | н/д | {reason} |")
+        print(f"| {r['model']} | {task_names.get(r['case'], r['case'])} | {mask} | {r['seconds']:.2f} | {fee:.5f} | {reason} |" if fee is not None else f"| {r['model']} | {task_names.get(r['case'], r['case'])} | {mask} | {r['seconds']:.2f} | н/д | {reason} |")
